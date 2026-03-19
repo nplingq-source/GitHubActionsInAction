@@ -1,0 +1,21 @@
+name: NpWorkflow
+
+on: 
+  push:
+    branches: 
+      main
+  workflow_dispatch:
+
+jobs:
+  NpJobs:
+    runs-on: ubuntu-latest
+    steps: 
+      - run: echo "NP Hello world"
+      
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      
+      - name: List files in the repository
+        run: |
+          echo "The repository ${{ github.repository }} contains the following files: "
+          tree
